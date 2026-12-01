@@ -1,0 +1,54 @@
+{
+  "name": "@qore-games/minetric",
+  "version": "0.1.0",
+  "description": "Minetric's TypeScript client: the partners list, events with a batching queue, players and welcome gift claims.",
+  "keywords": [
+    "minetric",
+    "analytics",
+    "game",
+    "minecraft",
+    "creators",
+    "attribution"
+  ],
+  "homepage": "https://minetric.com/docs/guide",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qore-games/minetric-js.git"
+  },
+  "bugs": "https://github.com/qore-games/minetric-js/issues",
+  "license": "MIT",
+  "author": "Qore Games (https://qore.games)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --import tsx --test test/*.test.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

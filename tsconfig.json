@@ -1,0 +1,18 @@
+{
+  // The sources and the tests, checked. Only what fetch runtimes share in the sources (Node 18+, Bun, Deno, Workers,
+  // browsers): no dependency, no Node types there; the tests use Node's runner.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["src", "test"]
+}

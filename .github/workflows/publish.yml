@@ -1,0 +1,30 @@
+# A version tag (v0.1.0, the same as package.json) publishes that version to npm, with provenance.
+# Needs the secret NPM_TOKEN (an npm token allowed to publish @qore-games/minetric), kept in the `npm` environment,
+# which only tags v* may deploy from.
+name: Publish
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - name: The tag is package.json's version
+        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - run: npm ci
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
